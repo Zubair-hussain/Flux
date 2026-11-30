@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import Link from "next/link";
-import { creator, pageMetadata, siteUrl } from "@/lib/site";
+import { brand, creator, pageMetadata, siteUrl } from "@/lib/site";
 import { pages } from "@/lib/editorial";
 import { AdSense } from "@/components/adsense";
 const dmSans = localFont({
@@ -19,14 +19,12 @@ const manrope = localFont({
 });
 export const metadata: Metadata = {
   ...pageMetadata(
-    "Video downloader with source-quality selection",
-    "Inspect public video links and save permitted videos locally with Flux. Source-quality selection, browser extension, and agent tools.",
+    "Free Online Video Downloader",
+    "Save videos you own or have permission to download from supported platforms. Paste a link, check available formats and download with Flexdow.",
     "/",
   ),
   metadataBase: new URL(siteUrl),
-  title: "Flux — Great videos. Yours to keep.",
-  description:
-    "A local-first video downloader with source-quality downloads, a Chrome extension, and tools for AI agents.",
+  applicationName: brand,
 };
 export default function RootLayout({
   children,
