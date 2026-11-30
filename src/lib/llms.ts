@@ -8,7 +8,7 @@ import { pages } from "./editorial";
 import { platforms } from "./platforms";
 import { creator, repositoryUrl, siteUrl } from "./site";
 
-const summary = `Flux is a free, open-source video downloader that saves public videos in their original quality, from 720p up to 8K, from ${platforms.map((p) => p.name).join(", ")}. It is made by ${creator.name} (${creator.url}).`;
+const summary = `Flexdow (flexdow.xyz), also called Flux, is a free, open-source video downloader that saves public videos in their original quality, from 720p up to 8K, from ${platforms.map((p) => p.name).join(", ")}. It is made by ${creator.name} (${creator.url}).`;
 
 /** Link text and descriptions must not break out of markdown or span lines. */
 const text = (value: string) =>
@@ -30,7 +30,7 @@ function postLines(posts: BloggerPost[], base: string) {
 
 export function buildLlmsTxt(posts: BloggerPost[], base = siteUrl) {
   return [
-    "# Flux",
+    "# Flexdow (Flux)",
     "",
     `> ${summary}`,
     "",
@@ -84,7 +84,7 @@ export function buildLlmsFull(posts: BloggerPost[], base = siteUrl) {
     ]),
   ]);
   return [
-    "# Flux: full site text",
+    "# Flexdow (Flux): full site text",
     "",
     `> ${summary}`,
     "",
