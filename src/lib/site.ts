@@ -5,6 +5,8 @@ export const creator = {
   name: "Zubair Hussain",
   url: "https://zubairhussain.xyz",
 };
+/** Search-facing brand (the domain is flexdow.xyz); the product is also called Flux. */
+export const brand = "Flexdow";
 export const repositoryUrl = "https://github.com/Zubair-hussain/Flux";
 export const publicReady =
   process.env.SEO_INDEXABLE === "true" &&
@@ -15,7 +17,7 @@ export function pageMetadata(
   description: string,
   path: string,
 ): Metadata {
-  const socialTitle = /\bFlux\b/.test(title) ? title : `${title} | Flux`;
+  const socialTitle = title.includes(brand) ? title : `${title} | ${brand}`;
   return {
     title: socialTitle,
     description,
@@ -28,7 +30,7 @@ export function pageMetadata(
       title: socialTitle,
       description,
       url: path,
-      siteName: "Flux",
+      siteName: brand,
       type: "website",
       images: [
         {
