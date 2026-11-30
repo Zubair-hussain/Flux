@@ -1,9 +1,9 @@
 export const pages = {
   about: {
     title: "About Flux",
-    seoTitle: "About Flux, the local-first video downloader",
+    seoTitle: "About Flexdow and the Flux video downloader",
     description:
-      "How Flux handles local video downloads, supported platforms, and source quality.",
+      "Learn what Flexdow does, how supported video downloads work and what limitations to expect.",
     sections: [
       [
         "What Flux does",
@@ -117,7 +117,7 @@ export const pages = {
   },
   copyright: {
     title: "Copyright and removal requests",
-    seoTitle: "Copyright and removal requests | Flux",
+    seoTitle: "Copyright and removal requests",
     description:
       "How to raise a copyright concern about content published on the Flux website.",
     sections: [
@@ -141,7 +141,7 @@ export const pages = {
   },
   "content-policy": {
     title: "Content and editorial policy",
-    seoTitle: "Content and editorial policy | Flux",
+    seoTitle: "Content and editorial policy",
     description:
       "Flux content restrictions, metadata filtering limits, and editorial standards.",
     sections: [
