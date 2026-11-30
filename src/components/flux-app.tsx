@@ -441,7 +441,7 @@ export function FluxApp({
                   <span>Yours to keep.</span>
                 </h1>
                 <p>
-                  Your favorite moments, from your favorite platforms.
+                  A free online video downloader for your favorite platforms.
                   <br />
                   One link. Original quality. All in one place.
                 </p>
