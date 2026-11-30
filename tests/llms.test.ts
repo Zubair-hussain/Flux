@@ -26,7 +26,7 @@ it("says who made the site, in the guide and in every page's metadata", () => {
   const guide = buildLlmsTxt([], base);
   expect(guide).toContain("zubairhussain.xyz");
   expect(guide).toContain("This website was made by zubairhussain.xyz");
-  expect(guide.startsWith("# Flux\n")).toBe(true);
+  expect(guide.startsWith("# Flexdow (Flux)\n")).toBe(true);
   const meta = pageMetadata("About Flux", "Description", "/about");
   expect(meta.authors).toEqual([creator]);
   expect(meta.creator).toBe("Zubair Hussain");
