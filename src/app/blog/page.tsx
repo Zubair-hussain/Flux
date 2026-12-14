@@ -1,7 +1,6 @@
 import { ContentPage } from "@/components/content-page";
 import Link from "next/link";
-import { bloggerPosts } from "@/lib/blogger";
-import { postSlug } from "@/lib/blogger-article";
+import { articleLinks } from "@/lib/blogger-article";
 import { creator, pageMetadata, siteUrl } from "@/lib/site";
 // Read Blogger on each request so new articles appear without a redeploy.
 export const dynamic = "force-dynamic";
@@ -11,7 +10,7 @@ export const metadata = pageMetadata(
   "/blog",
 );
 export default async function Blog() {
-  const posts = await bloggerPosts();
+  const posts = await articleLinks(siteUrl);
   // Lets search engines read each article with its date and author.
   const schema = {
     "@context": "https://schema.org",
@@ -23,7 +22,8 @@ export default async function Blog() {
     blogPost: posts.map((post) => ({
       "@type": "BlogPosting",
       headline: post.title,
-      url: new URL(`/blog/${postSlug(post.url)}`, siteUrl).href,
+      url: post.url,
+      inLanguage: post.lang,
       ...(post.published ? { datePublished: post.published } : {}),
       author: { "@type": "Person", name: creator.name, url: creator.url },
     })),
@@ -40,9 +40,9 @@ export default async function Blog() {
           posts.map((post) => (
             <article key={post.url}>
               <h3>
-                <Link href={`/blog/${postSlug(post.url)}`}>{post.title}</Link>
+                <Link href={new URL(post.url).pathname}>{post.title}</Link>
               </h3>
-              <p>Read the article.</p>
+              <p>{post.excerpt}</p>
             </article>
           ))
         ) : (
