@@ -18,9 +18,9 @@
   <text x="1036" y="82" font-size="19" font-weight="700" text-anchor="middle" fill="#d9cffa">December 2026</text>
 
   <!-- headline -->
-  <text x="64" y="232" font-size="84" font-weight="800" fill="#f3f2fa" letter-spacing="-2">Instagram &amp; YouTube</text>
-  <text x="64" y="330" font-size="84" font-weight="800" fill="url(#pcc-accent)" letter-spacing="-2">changed again</text>
-  <text x="64" y="392" font-size="30" font-weight="500" fill="#c9c5da">What it means for your videos, and how to keep a copy.</text>
+  <text x="64" y="228" font-size="70" font-weight="800" fill="#f3f2fa" letter-spacing="-2">Instagram &amp; YouTube</text>
+  <text x="64" y="314" font-size="70" font-weight="800" fill="url(#pcc-accent)" letter-spacing="-2">changed again</text>
+  <text x="64" y="380" font-size="30" font-weight="500" fill="#c9c5da">What it means for your videos, and how to keep a copy.</text>
 
   <!-- tags -->
   <g font-size="22" font-weight="700">
