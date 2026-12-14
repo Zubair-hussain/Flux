@@ -28,8 +28,27 @@ function firstBackend(env) {
   return null;
 }
 
+// One address per page for search engines: http:// and www. move permanently
+// to https://flexdow.xyz (same path and query). Other hosts, such as the
+// workers.dev preview, are left alone.
+const canonicalHost = "flexdow.xyz";
+
 export default {
-  fetch: worker.fetch.bind(worker),
+  fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const isOurs =
+      url.hostname === canonicalHost || url.hostname === `www.${canonicalHost}`;
+    if (
+      isOurs &&
+      (url.protocol === "http:" || url.hostname !== canonicalHost) &&
+      (request.method === "GET" || request.method === "HEAD")
+    ) {
+      url.protocol = "https:";
+      url.hostname = canonicalHost;
+      return Response.redirect(url.href, 301);
+    }
+    return worker.fetch(request, env, ctx);
+  },
   async scheduled(_event, env, ctx) {
     const url = firstBackend(env);
     if (!url || !env.FLUX_ROUTER_SECRET) return;
