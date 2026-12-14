@@ -11,6 +11,9 @@ const state = globalThis as typeof globalThis & {
 
 export function clearBloggerCache() {
   state.fluxBloggerCache = undefined;
+  // Full articles share the same five-minute rule (see blogger-article.ts).
+  (globalThis as { fluxBloggerArticles?: unknown }).fluxBloggerArticles =
+    undefined;
 }
 
 export async function bloggerPosts(): Promise<BloggerPost[]> {
