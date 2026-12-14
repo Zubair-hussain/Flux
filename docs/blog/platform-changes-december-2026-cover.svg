@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="pcc-t pcc-d" style="display:block;width:100%;height:auto;border-radius:14px;font-family:'DM Sans','Segoe UI',system-ui,-apple-system,Arial,sans-serif;">
+  <title id="pcc-t">Instagram and YouTube changed again: December 2026</title>
+  <desc id="pcc-d">Flexdow cover image. Headline: Instagram and YouTube changed again. Three tags: AI labels, editable Stories, new YouTube font. Footer: flexdow.xyz, free online video downloader.</desc>
+  <defs>
+    <linearGradient id="pcc-accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7b3ff"/><stop offset="1" stop-color="#9873ff"/></linearGradient>
+    <radialGradient id="pcc-glow1" cx="0.85" cy="0" r="0.7"><stop offset="0" stop-color="#3a2a66"/><stop offset="1" stop-color="#3a2a66" stop-opacity="0"/></radialGradient>
+    <radialGradient id="pcc-glow2" cx="0" cy="1" r="0.6"><stop offset="0" stop-color="#2a1f4d"/><stop offset="1" stop-color="#2a1f4d" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#101116"/>
+  <rect width="1200" height="630" fill="url(#pcc-glow1)"/>
+  <rect width="1200" height="630" fill="url(#pcc-glow2)"/>
+
+  <!-- brand -->
+  <rect x="64" y="52" width="46" height="46" rx="13" fill="url(#pcc-accent)"/>
+  <rect x="80" y="68" width="14" height="14" rx="3" fill="none" stroke="#17102b" stroke-width="4" transform="rotate(45 87 75)"/>
+  <text x="124" y="87" font-size="34" font-weight="800" fill="#f3f2fa" letter-spacing="-0.5">flexdow<tspan fill="#ad91ff">.</tspan></text>
+  <rect x="936" y="54" width="200" height="42" rx="21" fill="#17161f" stroke="#3a3247"/>
+  <text x="1036" y="82" font-size="19" font-weight="700" text-anchor="middle" fill="#d9cffa">December 2026</text>
+
+  <!-- headline -->
+  <text x="64" y="232" font-size="84" font-weight="800" fill="#f3f2fa" letter-spacing="-2">Instagram &amp; YouTube</text>
+  <text x="64" y="330" font-size="84" font-weight="800" fill="url(#pcc-accent)" letter-spacing="-2">changed again</text>
+  <text x="64" y="392" font-size="30" font-weight="500" fill="#c9c5da">What it means for your videos, and how to keep a copy.</text>
+
+  <!-- tags -->
+  <g font-size="22" font-weight="700">
+    <rect x="64" y="440" width="190" height="50" rx="25" fill="url(#pcc-accent)"/>
+    <text x="159" y="473" text-anchor="middle" fill="#17102b">AI labels</text>
+    <rect x="270" y="440" width="236" height="50" rx="25" fill="#17161f" stroke="#3a3247"/>
+    <text x="388" y="473" text-anchor="middle" fill="#d9cffa">Editable Stories</text>
+    <rect x="522" y="440" width="256" height="50" rx="25" fill="#17161f" stroke="#3a3247"/>
+    <text x="650" y="473" text-anchor="middle" fill="#d9cffa">New YouTube font</text>
+  </g>
+
+  <!-- phone with play icon -->
+  <rect x="900" y="150" width="200" height="350" rx="28" fill="#1d1830" stroke="#9873ff" stroke-width="2"/>
+  <circle cx="1000" cy="325" r="48" fill="url(#pcc-accent)"/>
+  <path d="M985 300 L1022 325 L985 350 Z" fill="#17102b"/>
+  <rect x="930" y="430" width="140" height="10" rx="5" fill="#3a3247"/>
+  <rect x="930" y="430" width="90" height="10" rx="5" fill="url(#pcc-accent)"/>
+
+  <text x="64" y="585" font-size="22" fill="#9899ad">flexdow.xyz · Free online video downloader · By Zubair Hussain</text>
+</svg>
