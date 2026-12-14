@@ -2,6 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import {
   bloggerArticle,
   clearBloggerArticles,
+  articlesFromPost,
   cleanHtml,
   postSlug,
 } from "../src/lib/blogger-article";
@@ -56,9 +57,81 @@ it("reads one article with its text summary and cover image", async () => {
     slug: "why-4k",
     title: "Why 4K",
     description: "Hello world",
-    labels: ["video quality"],
+    tags: ["video quality"],
     image: "https://img.test/a.png",
   });
   expect(post?.html).not.toContain("script");
   expect(await bloggerArticle("missing")).toBeNull();
+});
+
+it("turns hidden language blocks into separate pages with field fallbacks", () => {
+  const content = `<article><h2>Blogger only</h2></article>
+<!-- PORTFOLIO-CONTENT:en
+TITLE: Site title
+SEO_TITLE: Search title
+SLUG: site-post
+SEO_DESCRIPTION: Search description
+OG_DESCRIPTION: Social description
+SEO_KEYWORDS: video, downloader
+TAGS: Guides
+IMAGE: https://img.test/cover.png
+---
+<article><p>English body</p><script>x()</script></article>
+END PORTFOLIO-CONTENT -->
+<!-- PORTFOLIO-CONTENT:ur
+TITLE: اردو عنوان
+SLUG: site-post-ur
+---
+<article><p>اردو متن</p></article>
+END PORTFOLIO-CONTENT -->`;
+  const [en, ur] = articlesFromPost({
+    title: "Blogger title",
+    url: "https://z.blogspot.com/2026/12/post.html",
+    content,
+    labels: ["blogger label"],
+  });
+  expect(en).toMatchObject({
+    slug: "site-post",
+    lang: "en",
+    title: "Site title",
+    seoTitle: "Search title",
+    ogTitle: "Search title",
+    twitterTitle: "Search title",
+    description: "Search description",
+    excerpt: "Search description",
+    ogDescription: "Social description",
+    twitterDescription: "Social description",
+    keywords: ["video", "downloader"],
+    tags: ["Guides"],
+    image: "https://img.test/cover.png",
+  });
+  expect(en.html).toContain("English body");
+  expect(en.html).not.toContain("Blogger only");
+  expect(en.html).not.toContain("script");
+  expect(ur).toMatchObject({
+    slug: "site-post-ur",
+    lang: "ur",
+    seoTitle: "اردو عنوان",
+    description: "اردو متن",
+    tags: ["blogger label"],
+  });
+  expect(en.translations.map((t) => t.lang)).toEqual(["en", "ur"]);
+  expect(ur.translations).toEqual(en.translations);
+});
+
+it("shows a post without blocks as written on Blogger", () => {
+  const [only] = articlesFromPost({
+    title: "Plain",
+    url: "https://z.blogspot.com/2026/12/plain-post.html",
+    content: "<p>Visible text</p>",
+    labels: [],
+  });
+  expect(only).toMatchObject({
+    slug: "plain-post",
+    lang: "en",
+    title: "Plain",
+    seoTitle: "Plain",
+    description: "Visible text",
+  });
+  expect(only.translations).toHaveLength(1);
 });
