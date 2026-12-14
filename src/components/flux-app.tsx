@@ -431,11 +431,15 @@ export function FluxApp({
           {tab === "video" ? (
             <>
               <section className="hero">
-                <div className="eyebrow">
-                  <span className="tiny-star">✦</span> THE INTERNET MOVES. KEEP
-                  THE GOOD PARTS.
-                </div>
                 <h1>
+                  {/* The search phrase is part of the visible heading; the
+                      slogan stays the large line. */}
+                  <small className="eyebrow">
+                    <span className="tiny-star" aria-hidden="true">
+                      ✦
+                    </span>{" "}
+                    Free online video downloader
+                  </small>
                   Great videos.
                   <br />
                   <span>Yours to keep.</span>
