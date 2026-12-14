@@ -460,6 +460,14 @@ main {
   align-items: center;
   justify-content: center;
 }
+.hero h1 small.eyebrow {
+  margin-bottom: 14px;
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 12px;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
 .tiny-star {
   font-size: 16px;
   color: #b393ff;
