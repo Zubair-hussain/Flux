@@ -16,6 +16,7 @@ export function pageMetadata(
   title: string,
   description: string,
   path: string,
+  image = `/social/${path === "/" ? "home" : path.slice(1)}.png`,
 ): Metadata {
   const socialTitle = title.includes(brand) ? title : `${title} | ${brand}`;
   return {
@@ -34,7 +35,7 @@ export function pageMetadata(
       type: "website",
       images: [
         {
-          url: `/social/${path === "/" ? "home" : path.slice(1)}.png`,
+          url: image,
           width: 1200,
           height: 630,
           alt: socialTitle,
@@ -45,7 +46,7 @@ export function pageMetadata(
       card: "summary_large_image",
       title: socialTitle,
       description,
-      images: [`/social/${path === "/" ? "home" : path.slice(1)}.png`],
+      images: [image],
     },
   };
 }
