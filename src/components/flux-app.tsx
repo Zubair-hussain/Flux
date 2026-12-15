@@ -116,8 +116,11 @@ export function FluxApp({
   mode = "local",
   apiBase = "",
   turnstileSiteKey,
+  hero,
 }: {
   guide?: React.ReactNode;
+  /** Platform pages replace the homepage heading with their own. */
+  hero?: { kicker: string; title: string; accent: string; lead: string };
   /**
    * local: the app on the user's own computer.
    * command: website that only builds a `flux` command.
@@ -438,17 +441,21 @@ export function FluxApp({
                     <span className="tiny-star" aria-hidden="true">
                       ✦
                     </span>{" "}
-                    Free online video downloader
+                    {hero?.kicker ?? "Free online video downloader"}
                   </small>
-                  Great videos.
+                  {hero?.title ?? "Great videos."}
                   <br />
-                  <span>Yours to keep.</span>
+                  <span>{hero?.accent ?? "Yours to keep."}</span>
                 </h1>
-                <p>
-                  A free online video downloader for your favorite platforms.
-                  <br />
-                  One link. Original quality. All in one place.
-                </p>
+                {hero ? (
+                  <p>{hero.lead}</p>
+                ) : (
+                  <p>
+                    A free online video downloader for your favorite platforms.
+                    <br />
+                    One link. Original quality. All in one place.
+                  </p>
+                )}
                 <div className="hero-badges">
                   <span>
                     <Check size={14} />{" "}
