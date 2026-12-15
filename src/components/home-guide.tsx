@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ToolLinks } from "@/components/tool-guide";
 import { platforms } from "@/lib/platforms";
 import type { AppMode } from "@/components/flux-app";
 
@@ -121,6 +122,7 @@ export function HomeGuide({ mode = "local" }: { mode?: AppMode }) {
             </details>
           ))}
         </div>
+        <ToolLinks />
         <p className="guide-more">
           Read the <Link href="/blog">Flux blog</Link> for guides, or the{" "}
           <Link href="/content-policy">content policy</Link> for what Flux
