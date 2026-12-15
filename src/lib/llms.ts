@@ -5,6 +5,7 @@
 import type { BloggerPost } from "./blogger";
 import { postSlug } from "./blogger-article";
 import { pages } from "./editorial";
+import { toolPages } from "./tool-pages";
 import { platforms } from "./platforms";
 import { creator, repositoryUrl, siteUrl } from "./site";
 
@@ -46,6 +47,13 @@ export function buildLlmsTxt(posts: BloggerPost[], base = siteUrl) {
     `- [Home](${absolute("/", base)}): Paste a public video link and download it, or copy the command-line version.`,
     `- [About](${absolute("/about", base)}): What Flux does and its limits.`,
     `- [Blog](${absolute("/blog", base)}): Guides and updates.`,
+    "",
+    "## Downloaders by platform",
+    "",
+    ...Object.entries(toolPages).map(
+      ([slug, tool]) =>
+        `- [${tool.kicker}](${absolute(`/${slug}`, base)}): ${tool.description}`,
+    ),
     `- [Content policy](${absolute("/content-policy", base)}): Restrictions and editorial standards.`,
     "",
     "## Latest blog articles",
