@@ -3,6 +3,7 @@ import { HomeGuide, faqFor } from "@/components/home-guide";
 import { AdSlot } from "@/components/adsense";
 import { creator, repositoryUrl, siteUrl } from "@/lib/site";
 import { platforms } from "@/lib/platforms";
+import { appMode } from "@/lib/app-mode";
 
 const buildJsonLd = (mode: AppMode) => ({
   "@context": "https://schema.org",
@@ -57,18 +58,6 @@ const buildJsonLd = (mode: AppMode) => ({
     },
   ],
 });
-
-/** local: own computer · command: website builds a CLI command · remote: website downloads through a Flux server. */
-function appMode(): { mode: AppMode; apiBase: string } {
-  const apiBase = (process.env.NEXT_PUBLIC_FLUX_API || "").replace(/\/$/, "");
-  if (process.env.FLUX_HOSTED === "true" || process.env.FLUX_ROUTER === "true")
-    return { mode: "remote", apiBase: "" };
-  if (process.env.FLUX_PUBLIC_SITE === "true")
-    return apiBase
-      ? { mode: "remote", apiBase }
-      : { mode: "command", apiBase: "" };
-  return { mode: "local", apiBase: "" };
-}
 
 export default function Home() {
   const { mode, apiBase } = appMode();
