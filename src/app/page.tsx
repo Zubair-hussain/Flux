@@ -13,7 +13,7 @@ const buildJsonLd = (mode: AppMode) => ({
       "@id": new URL("/#website", siteUrl).href,
       url: new URL("/", siteUrl).href,
       name: "Flexdow",
-      alternateName: ["Flux", "Flux by Flexdow"],
+      alternateName: ["Flexdow video downloader", "flexdow.xyz"],
       description:
         "Free online video downloader. Paste a link, check the real source qualities up to 8K and save videos you have permission to download.",
       inLanguage: "en",
