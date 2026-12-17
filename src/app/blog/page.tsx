@@ -15,7 +15,7 @@ export default async function Blog() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: "Flux blog",
+    name: "Flexdow blog",
     url: new URL("/blog", siteUrl).href,
     author: { "@type": "Person", name: creator.name, url: creator.url },
     publisher: { "@type": "Person", name: creator.name, url: creator.url },
