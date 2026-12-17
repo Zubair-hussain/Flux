@@ -337,11 +337,11 @@ export function FluxApp({
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <a className="brand" href="/" aria-label="Flux home">
+        <a className="brand" href="/" aria-label="Flexdow home">
           <span className="brand-mark">
             <Layers3 size={24} />
           </span>
-          flux<span className="brand-period">.</span>
+          flexdow<span className="brand-period">.</span>
         </a>
         <div className="workspace-label">YOUR WORKSPACE</div>
         <nav aria-label="Main navigation">
