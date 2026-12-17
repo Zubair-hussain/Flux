@@ -7,17 +7,17 @@ const names = platforms.map((p) => p.name).join(", ");
 
 const faqBase: [string, string][] = [
   [
-    "Which video sites does Flux support?",
-    `Flux recognises links from ${names}. It uses the open-source yt-dlp engine, so access depends on each platform: some videos need a sign-in or are region-locked, and Flux never asks for your account.`,
+    "Which video sites does Flexdow support?",
+    `Flexdow recognises links from ${names}. It uses the open-source yt-dlp engine, so access depends on each platform: some videos need a sign-in or are region-locked, and Flexdow never asks for your account.`,
   ],
   [
-    "Can Flux download 4K or 8K video?",
-    "Yes, when the source actually offers it. Flux lists only the resolutions the original upload provides, from 720p to 8K, and never upscales. Portrait clips count by their short edge, so a 1080×1920 TikTok is 1080p.",
+    "Can Flexdow download 4K or 8K video?",
+    "Yes, when the source actually offers it. Flexdow lists only the resolutions the original upload provides, from 720p to 8K, and never upscales. Portrait clips count by their short edge, so a 1080×1920 TikTok is 1080p.",
   ],
 ];
 const faqLegal: [string, string] = [
-  "Is it legal to download videos with Flux?",
-  "Only download videos you own or have permission to save, and follow each platform’s terms. A video being public does not give you the right to reuse it. Flux blocks age-restricted and sexual content based on source metadata.",
+  "Is it legal to download videos with Flexdow?",
+  "Only download videos you own or have permission to save, and follow each platform’s terms. A video being public does not give you the right to reuse it. Flexdow blocks age-restricted and sexual content based on source metadata.",
 ];
 const faqBroken: [string, string] = [
   "Why does a link say it cannot be accessed?",
@@ -28,12 +28,12 @@ export function faqFor(mode: AppMode): [string, string][] {
   const free: [string, string] =
     mode === "remote"
       ? [
-          "Is Flux free, and do I need an account?",
-          "Flux is free and needs no account. Download on this website (the file is prepared on our server and deleted shortly after), or run the open-source flux command on your own computer so nothing passes through a server.",
+          "Is Flexdow free, and do I need an account?",
+          "Flexdow is free and needs no account. Download on this website (the file is prepared on our server and deleted shortly after), or run the open-source flux command on your own computer so nothing passes through a server.",
         ]
       : [
-          "Is Flux free, and do I need an account?",
-          "Flux is free and needs no account. It runs on your own computer, and finished files stay in your local downloads folder until you delete them.",
+          "Is Flexdow free, and do I need an account?",
+          "Flexdow is free and needs no account. It runs on your own computer, and finished files stay in your local downloads folder until you delete them.",
         ];
   const extra: [string, string][] =
     mode === "remote"
@@ -54,8 +54,8 @@ const steps: [string, string][] = [
     "Open the video on YouTube, TikTok, Instagram, X or another supported site and copy its address from the share menu or address bar.",
   ],
   [
-    "Paste it into Flux",
-    "Press Paste or drop the link into the box above, then choose Find video. Flux reads the source details without downloading anything yet.",
+    "Paste it into Flexdow",
+    "Press Paste or drop the link into the box above, then choose Find video. Flexdow reads the source details without downloading anything yet.",
   ],
   [
     "Pick the real source quality",
@@ -70,12 +70,12 @@ const steps: [string, string][] = [
 const commandSteps: [string, string][] = [
   steps[0],
   [
-    "Paste it into Flux",
-    "Drop the link into the box above and choose Get download command. Flux checks that the platform is supported.",
+    "Paste it into Flexdow",
+    "Drop the link into the box above and choose Get download command. Flexdow checks that the platform is supported.",
   ],
   [
     "Run the command",
-    "Download the small Flux CLI file shown in the box, then paste the command into a terminal on Windows, macOS or Linux. Pick a quality such as 1080p or 4K, or keep the best available.",
+    "Download the small Flexdow CLI file shown in the box, then paste the command into a terminal on Windows, macOS or Linux. Pick a quality such as 1080p or 4K, or keep the best available.",
   ],
   [
     "Find the file",
@@ -124,8 +124,8 @@ export function HomeGuide({ mode = "local" }: { mode?: AppMode }) {
         </div>
         <ToolLinks />
         <p className="guide-more">
-          Read the <Link href="/blog">Flux blog</Link> for guides, or the{" "}
-          <Link href="/content-policy">content policy</Link> for what Flux
+          Read the <Link href="/blog">Flexdow blog</Link> for guides, or the{" "}
+          <Link href="/content-policy">content policy</Link> for what Flexdow
           blocks.
         </p>
       </div>
