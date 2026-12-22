@@ -87,6 +87,36 @@ export function cleanHtml(html: string) {
     );
 }
 
+const attribute = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+/**
+ * Blogger inserts pictures with alt="" and leaves an empty <img> behind when an
+ * inline data: picture is cleaned away. Empty images are dropped, and an image
+ * without a description gets the article title, so search engines and screen
+ * readers know what it belongs to.
+ */
+export function describeImages(html: string, title: string) {
+  return html.replace(/<img\b(?:"[^"]*"|'[^']*'|[^'">])*>/gi, (tag) => {
+    if (!/\ssrc\s*=/i.test(tag)) return "";
+    if (
+      /\salt\s*=\s*("[^"]*[^"\s][^"]*"|'[^']*[^'\s][^']*'|[^\s"'>]+)/i.test(tag)
+    )
+      return tag;
+    return tag
+      .replace(/\salt(\s*=\s*("[^"]*"|'[^']*'))?(?=[\s/>])/i, "")
+      .replace(/^<img/i, () => `<img alt="${attribute(title)}"`);
+  });
+}
+
+/** Blogger links a small copy (/s600/); social cards need at least 1200px. */
+export function largeImage(url?: string) {
+  return url?.replace(
+    /^(https:\/\/(?:blogger|lh\d)\.googleusercontent\.com\/.*)\/[swh]\d+[^/]*\/([^/]+)$/,
+    "$1/s1200/$2",
+  );
+}
+
 const plain = (html: string) =>
   html
     .replace(/<!--[\s\S]*?-->/g, " ")
@@ -184,9 +214,9 @@ export function articlesFromPost(post: RawPost): BloggerArticle[] {
       validSlug(index === 0 ? base : `${base}-${block.lang}`);
     if (!slug || seen.has(slug)) return [];
     seen.add(slug);
-    const html = cleanHtml(block.body);
     // Titles: TITLE → Blogger title; SEO → TITLE; OG → SEO; X → OG.
     const title = f.TITLE || post.title;
+    const html = describeImages(cleanHtml(block.body), title);
     const seoTitle = f.SEO_TITLE || title;
     const ogTitle = f.OG_TITLE || seoTitle;
     const twitterTitle = f.TWITTER_TITLE || ogTitle;
@@ -195,7 +225,7 @@ export function articlesFromPost(post: RawPost): BloggerArticle[] {
     const excerpt = f.EXCERPT || description;
     const ogDescription = f.OG_DESCRIPTION || description;
     const twitterDescription = f.TWITTER_DESCRIPTION || ogDescription;
-    const image = httpsUrl(f.IMAGE) || post.image;
+    const image = largeImage(httpsUrl(f.IMAGE) || post.image);
     return [
       {
         slug,

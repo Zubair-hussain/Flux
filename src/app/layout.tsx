@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import Link from "next/link";
-import { brand, creator, pageMetadata, siteUrl } from "@/lib/site";
+import { brand, creator, siteUrl } from "@/lib/site";
 import { pages } from "@/lib/editorial";
 import { AdSense } from "@/components/adsense";
 const dmSans = localFont({
@@ -17,12 +17,11 @@ const manrope = localFont({
   display: "swap",
   weight: "200 800",
 });
+// Only site-wide values belong here. Titles, canonicals and robots rules are set
+// per page: anything here is inherited by pages that forget to set their own,
+// including the 404 page.
 export const metadata: Metadata = {
-  ...pageMetadata(
-    "Free Online Video Downloader",
-    "Save videos you own or have permission to download from supported platforms. Paste a link, check available formats and download with Flexdow.",
-    "/",
-  ),
+  title: brand,
   metadataBase: new URL(siteUrl),
   applicationName: brand,
 };

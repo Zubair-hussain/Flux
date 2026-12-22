@@ -25,12 +25,7 @@ export async function generateMetadata({
   const tool = toolPages[slug];
   if (tool)
     return {
-      ...pageMetadata(
-        tool.seoTitle,
-        tool.description,
-        `/${slug}`,
-        "/social/home.png",
-      ),
+      ...pageMetadata(tool.seoTitle, tool.description, `/${slug}`),
       keywords: tool.keywords,
     };
   const page = pages[slug as keyof typeof pages];

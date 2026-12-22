@@ -35,7 +35,7 @@ const base = (process.env.AUDIT_BASE_URL || "http://127.0.0.1:3000").replace(
 const https = base.startsWith("https://");
 const paths = (
   process.env.AUDIT_PATHS ||
-  "/,/blog,/about,/privacy,/cookies,/terms,/copyright,/content-policy"
+  "/,/instagram-reels-downloader,/tiktok-video-downloader,/linkedin-video-downloader,/pinterest-video-downloader,/twitch-clip-downloader,/streamable-downloader,/youtube-video-downloader,/blog,/about,/privacy,/cookies,/terms,/copyright,/content-policy"
 ).split(",");
 const minSeo = Number(process.env.AUDIT_MIN_SEO ?? 90);
 const minLinks = Number(process.env.AUDIT_MIN_LINKS ?? 90);

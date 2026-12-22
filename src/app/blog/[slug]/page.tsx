@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/adsense";
+import { ToolLinks } from "@/components/tool-guide";
 import { bloggerArticle, languages } from "@/lib/blogger-article";
 import { brand, creator, publicReady, siteUrl } from "@/lib/site";
 
@@ -15,7 +16,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = await bloggerArticle(slug);
-  if (!post) return { robots: { index: false, follow: false } };
+  if (!post)
+    return {
+      title: `Article not found | ${brand}`,
+      robots: { index: false, follow: false },
+    };
   const path = `/blog/${post.slug}`;
   const image = post.image ?? "/social/blog.png";
   // Every language version links to all the others and to itself.
@@ -165,6 +170,7 @@ export default async function Post({
           <p className="editorial-lead">Topics: {post.tags.join(" · ")}</p>
         ) : null}
       </article>
+      <ToolLinks title="Free video downloaders" />
       <AdSlot placement="content" />
       <script
         type="application/ld+json"

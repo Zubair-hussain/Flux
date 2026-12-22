@@ -1,9 +1,15 @@
 import { FluxApp, type AppMode } from "@/components/flux-app";
 import { HomeGuide, faqFor } from "@/components/home-guide";
 import { AdSlot } from "@/components/adsense";
-import { creator, repositoryUrl, siteUrl } from "@/lib/site";
+import { creator, pageMetadata, repositoryUrl, siteUrl } from "@/lib/site";
 import { platforms } from "@/lib/platforms";
 import { appMode } from "@/lib/app-mode";
+
+export const metadata = pageMetadata(
+  "Free Online Video Downloader",
+  "Free online video downloader for TikTok, Instagram, LinkedIn, Pinterest and more. Paste a link, pick the real quality and save videos you may keep.",
+  "/",
+);
 
 const buildJsonLd = (mode: AppMode) => ({
   "@context": "https://schema.org",

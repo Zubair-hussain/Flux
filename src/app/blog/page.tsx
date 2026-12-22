@@ -1,12 +1,13 @@
 import { ContentPage } from "@/components/content-page";
 import Link from "next/link";
 import { articleLinks } from "@/lib/blogger-article";
+import { ToolLinks } from "@/components/tool-guide";
 import { creator, pageMetadata, siteUrl } from "@/lib/site";
 // Read Blogger on each request so new articles appear without a redeploy.
 export const dynamic = "force-dynamic";
 export const metadata = pageMetadata(
   "Video download guides and updates",
-  "Practical Flux guides, source-quality explanations, and updates from our Blogger publication.",
+  "Practical guides to saving videos in their original quality: 1080p or 4K, why some links fail, file formats, and what changed on each platform.",
   "/blog",
 );
 export default async function Blog() {
@@ -30,7 +31,7 @@ export default async function Blog() {
   };
   return (
     <ContentPage
-      title="Flux blog"
+      title="Flexdow blog"
       description="Practical guides for saving permitted videos and understanding source quality."
       path="/blog"
     >
@@ -42,22 +43,34 @@ export default async function Blog() {
               <h3>
                 <Link href={new URL(post.url).pathname}>{post.title}</Link>
               </h3>
+              {post.published ? (
+                <p>
+                  <time dateTime={post.published}>
+                    {new Date(post.published).toLocaleDateString("en-GB", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                      timeZone: "UTC",
+                    })}
+                  </time>
+                </p>
+              ) : null}
               <p>{post.excerpt}</p>
             </article>
           ))
         ) : (
           <p>
-            Our publication is coming soon. Articles will appear here after the
-            Blogger connection is configured and the first reviewed posts are
-            published.
+            Our publication is coming soon. Articles will appear here once they
+            are published.
           </p>
         )}
       </section>
       <section>
         <h2>Start with source quality</h2>
         <p>
-          Choosing 4K cannot add detail to a 720p source. Flux lists the source
-          formats it can inspect, and treats 720×1280 portrait video as 720p.
+          Choosing 4K cannot add detail to a 720p source. Flexdow lists the
+          source formats it can inspect, and treats 720×1280 portrait video as
+          720p.
         </p>
       </section>
       <section>
@@ -82,7 +95,7 @@ export default async function Blog() {
         <h2>Why the file is MKV</h2>
         <p>
           High-resolution sources usually deliver video and audio as separate
-          streams in different codecs. Flux merges them with FFmpeg into MKV
+          streams in different codecs. Flexdow merges them with FFmpeg into MKV
           because that container accepts nearly every codec without re-encoding,
           so you keep the original quality. VLC, mpv, and most modern players
           open MKV directly.
@@ -91,8 +104,8 @@ export default async function Blog() {
       <section>
         <h2>Keep the engine up to date</h2>
         <p>
-          Video sites change often. If a link that used to work starts failing,
-          update the engine with{" "}
+          Video sites change often. If you run Flexdow on your own computer and
+          a link that used to work starts failing, update the engine with{" "}
           <code>
             python -m pip install -U &quot;yt-dlp[default,curl-cffi]&quot;
           </code>{" "}
@@ -107,6 +120,7 @@ export default async function Blog() {
           not replace the creator’s license or the platform’s terms.
         </p>
       </section>
+      <ToolLinks />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

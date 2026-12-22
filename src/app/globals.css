@@ -142,6 +142,11 @@
   line-height: 1.2;
   margin-top: 36px;
 }
+.editorial .guide-more {
+  margin-top: 32px;
+  font-size: 15px;
+  line-height: 1.8;
+}
 .editorial-lead {
   font-size: 19px;
   color: #b8adc9;

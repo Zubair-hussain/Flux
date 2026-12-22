@@ -57,7 +57,7 @@ it("includes the full page text, platforms and the creator in the long version",
   expect(full).toContain("## Made by");
   expect(full).toContain("YouTube");
   expect(full).toContain(`Address: ${base}/privacy`);
-  expect(full).toContain("### What Flux does");
+  expect(full).toContain("### What Flexdow does");
   expect(full).toContain("Older guide");
 });
 
